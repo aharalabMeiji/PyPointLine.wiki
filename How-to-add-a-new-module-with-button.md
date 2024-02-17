@@ -2,6 +2,15 @@
 
 new icon: 100x100 image
 
+## Add something to the followings
+
+1. module.py
+2. preference.py
+3. menuitem.py
+
+
+# module.py
+
 ## making a new class (here sample of crossing)
 
 	class crossing(module):
@@ -56,4 +65,43 @@ new icon: 100x100 image
 			self.p0.y += diffy
 			return magnitude(difx, diffy)
 		return 0
+
+# preference.py
+
+## preference.initModulePreference
+
+This is an initializer for Module preference.
+
+## preference.restoreModulePreference
+
+This is a procedure for restoring
+
+## preference.prefPane.click_OK_btn 
+
+This is a procedure after the OK button is pressed
+
+# menuitem.py
+
+	class menuBisectorItem(menuItem):
+		def __init__(self, name, x, y):
+			super().__init__(name, x, y)
+			self.p0=None
+			self.line1=None
+			self.line2=None
+			self.headerText=["Click one point.", "Click one Line.", "Click another Line."]
+		def phaseActions(self, app):
+			if app.mp.widget!=app.mainCanvas:
+				return
+			if app.onModePhase==0:
+				if app.clickedPoint!=None:
+					self.p0=app.clickedPoint
+					app.onModePhase=1
+					app.headerText=app.onMode.headerText[app.onModePhase]
+					app.drawAll()
+				else:
+					return
+			elif app.onModePhase==1:
+				#########
+			pass
+	
 
