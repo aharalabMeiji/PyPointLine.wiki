@@ -32,3 +32,28 @@ new icon: 100x100 image
 		self.pref=preference(self.app, self)# call con'tor of preference
 		pass
 
+## def ToString
+
+	def toString(self)-> str:
+		return "type=module,moduletype=crossing,tag=%s,line1=%s,line2=%s,para1=%f"%(self.tag,self.line1.tag,self.line2.tag, self.para1)
+
+
+## def matter
+
+	def matter(self, obj)->bool:
+		if obj!=None and obj==self.line1:
+			return True
+		if obj!=None and obj==self.line2:
+			return True
+		return False
+
+## evaluate
+
+	def evaluate(self)->float:
+		## something calculations
+		if self.p0.fixed==False:
+			self.p0.x += diffx
+			self.p0.y += diffy
+			return magnitude(difx, diffy)
+		return 0
+
