@@ -7,7 +7,7 @@ new icon: 100x100 image
 1. module.py
 2. preference.py
 3. menuitem.py
-
+4. application.py
 
 # module.py
 
@@ -104,4 +104,8 @@ This is a procedure after the OK button is pressed
 				#########
 			pass
 	
+# application.py
+
+## application.initilizeMenuItems
+
 
