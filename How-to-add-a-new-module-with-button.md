@@ -19,10 +19,6 @@ new icon: 100x100 image
 		def evaluate(self)->float:
 			return 0
 		def drawLog(self, app):
-			canvas=app.prefCanvas
-			x,y,w,h=5, app.logLineFeed+5, 280, 90
-			app.logLineFeed += 100
-			canvas.create_rectangle(x,y,x+w,y+h,fill="turquoise",width=3)
 			pass
 		def toString(self)-> str:
 			return ""	
@@ -70,19 +66,39 @@ new icon: 100x100 image
 
 ## preference.initModulePreference
 
+		elif parent.moduletype=='crossing':
+			thisLine="%s - %s"%(parent.object1.name, parent.object2.name)
+			self.panes['label1']=self.prefPane(self, "moduleLabel", thisLine)
+			self.panes['para1']=self.prefPane(self, "para", "Para1=", value=parent.para1)
+			self.panes['para2']=self.prefPane(self, "para", "Para2=", value=parent.para2)
+
 This is an initializer for Module preference.
 
 ## preference.restoreModulePreference
 
 This is a procedure for restoring
 
+		elif parent.moduletype=='crossing':
+			self.panes['para1'].value=parent.para1
+			self.panes['para2'].value=parent.para2
+
+
 ## preference.prefPane.click_OK_btn 
 
 This is a procedure after the OK button is pressed
 
+		elif parent.moduletype=="crossing":
+			p1=float(pref.panes['para1'].entry_text.get())
+			if p1!=0.0 and p1!=1.0:
+				parent.para1=p1
+			p2=float(pref.panes['para2'].entry_text.get())
+			if p2!=0.0 and p2!=1.0:
+				parent.para2=p2
+
+
 # menuitem.py
 
-	class menuBisectorItem(menuItem):
+	class menuCrossingItem(menuItem):
 		def __init__(self, name, x, y):
 			super().__init__(name, x, y)
 			self.p0=None
@@ -108,4 +124,6 @@ This is a procedure after the OK button is pressed
 
 ## application.initilizeMenuItems
 
+		x+=1
+		self.menuCrossing=menuCrossingItem("images\\Crossing.png", x, y)
 
