@@ -127,3 +127,9 @@ This is a procedure after the OK button is pressed
 		x+=1
 		self.menuCrossing=menuCrossingItem("images\\Crossing.png", x, y)
 
+## application.allButtonIcons
+
+	@property
+	def allButtonIcons(self):
+		return [\
+		self.menuAddPoint, self.menuMidPoint, self.menuAddLine, self.menuAddCircle, self.menuAddAngle, self.menuCrossing,
